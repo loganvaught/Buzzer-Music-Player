@@ -23,6 +23,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "stdio.h"
+#include "note.h"
+#include "Rihanna.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -32,15 +34,17 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define SONG_LENGTH 2
-#define MUTATION_DELAY_MS 15 // How long to wait in mutate task before applying any change in frequency
+#define SONG_LENGTH 24
+#define SONG_RATE 0.90f
+#define MUTATION_DELAY_MS 15U // How long to wait in mutate task before applying any change in frequency
 #define GLISS_MUTATION_RATIO 0.15f // What amount of hz to glide to the note or from the note
 #define VIBRATO_MUTATION_RATIO 0.015f // What amount of hz to take away from note at max vibrato depth
-#define VIBRATO_RATE_HZ 6 // What frequency to vibrate one full cycle
-#define BUZZER_TIMER_FREQUENCY 100000000 // Frequency in Hz of the timer the buzzer runs on
-#define BUZZER_TIMER_PRESCALER 100
+#define VIBRATO_RATE_HZ 6U // What frequency to vibrate one full cycle
+#define BUZZER_TIMER_FREQUENCY 100000000U // Frequency in Hz of the timer the buzzer runs on
+#define BUZZER_TIMER_PRESCALER 100U
 #define BUZZER_TIMER &htim9
 #define BUZZER_CHANNEL TIM_CHANNEL_1
+#define BUZZER_QUIETEST_PULSE_DIVISOR 350.0f // Experimentally gathered, in order for note quietness to work well
 
 /* USER CODE END PD */
 
@@ -85,35 +89,6 @@ const osMessageQueueAttr_t noteQueue_attributes = {
   .name = "noteQueue"
 };
 /* USER CODE BEGIN PV */
-typedef enum {
-	NOTE_QUALITY_Normal = 0,
-	NOTE_QUALITY_Vibrato,
-	NOTE_QUALITY_RepeatComplete,
-} note_quality_t;
-
-typedef enum {
-	NOTE_FEATURE_Normal,
-	NOTE_FEATURE_Repeat,
-	NOTE_FEATURE_GlissIn, // Applied to the first quarter of the notes duration
-	NOTE_FEATURE_GlissOut, // Applied to the last quarter of the notes duration
-} note_feature_t;
-
-typedef struct {
-	uint16_t duration; // In MS
-	uint16_t frequency; // In HZ
-	note_quality_t quality;
-	note_feature_t feature;
-} note_t;
-
-uint16_t song_length = SONG_LENGTH;
-
-const note_t song_notes[SONG_LENGTH] = {
-		// ADD YOUR NOTES HERE
-    // {.duration, .frequency, .quality, .feature}. Leaving out instantiates to normal on quality and feature
-
-    {.duration = 1000, .frequency = 2000, .quality = NOTE_QUALITY_Vibrato},
-    {.duration = 1000, .frequency = 3000, .quality = NOTE_QUALITY_Normal, .feature = NOTE_FEATURE_GlissIn},
-};
 
 /* USER CODE END PV */
 
@@ -542,7 +517,6 @@ static void MX_GPIO_Init(void)
 void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN 5 */
-  printf("Running\r\n");
   osThreadExit();
   /* USER CODE END 5 */
 }
@@ -558,16 +532,37 @@ void StartPlayTask(void *argument)
 {
   /* USER CODE BEGIN StartPlayTask */
   uint16_t note_i = 0;
+  uint16_t song_length = rihanna_song_length;
+  const note_t *song_notes = rihanna_song;
+
   /* Infinite loop */
-	while (note_i < SONG_LENGTH) {
-	  printf("Play note\r\n");
+	while (note_i < song_length) {
 	  note_t note = song_notes[note_i];
+    note.duration = note.duration / SONG_RATE;
+
+	  uint16_t duration_of_rest = (uint32_t) note.duration * note.spacing_percent / 100U;
+
+	  if (duration_of_rest >= note.duration) {
+	    // For some reason this duration of rest is longer than the actual note
+	    // Just play a rest for the duration of the note...
+	    note.frequency = 0;
+	    duration_of_rest = 0; // Make sure extra rest isnt added at the end
+	  }
+	  else {
+	    note.duration -= duration_of_rest;
+	  }
+
 	  // Send note to mutate task to generate the note, its vibrato, and glissando if those are present
 	  // Priority 0, don't wait if full (it shouldnt be full)
 	  osMessageQueuePut(noteQueueHandle, &note, 0U, 0U);
+    osDelay(pdMS_TO_TICKS(note.duration));
 
-	  // Wait before moving to the next note
-	  osDelay(pdMS_TO_TICKS(note.duration));
+	  if (duration_of_rest > 0) {
+	    note_t rest_note = {.frequency = 0, .duration = duration_of_rest};
+	    osMessageQueuePut(noteQueueHandle, &rest_note, 0U, 0U);
+	    osDelay(pdMS_TO_TICKS(duration_of_rest));
+	  }
+
 	  note_i ++;
 	}
 
@@ -674,7 +669,11 @@ void StartMutationTask(void *argument)
       output_frequency -= gliss_distance;
       uint16_t arr = buzzer_timer_frequency/output_frequency - 1;
       __HAL_TIM_SET_AUTORELOAD(BUZZER_TIMER, arr);
-      __HAL_TIM_SET_COMPARE(BUZZER_TIMER, BUZZER_CHANNEL, arr / 300U); // Have a 50% duty cycle by setting to /2 U. /300U for testing... its a ton quieter that way
+
+      uint16_t pulse = arr / (uint16_t) (2 + (note.quietness * (BUZZER_QUIETEST_PULSE_DIVISOR - 2))/100);
+
+      if (pulse == 0) pulse = 1;
+      __HAL_TIM_SET_COMPARE(BUZZER_TIMER, BUZZER_CHANNEL, pulse); // Have a 50% duty cycle by setting to /2 U. /300U for testing... its a ton quieter that way
     }
     else {
       __HAL_TIM_SET_COMPARE(BUZZER_TIMER, BUZZER_CHANNEL, 0); // 0 duty cycle for rest
