@@ -13,7 +13,6 @@
 typedef enum {
   NOTE_QUALITY_Normal = 0,
   NOTE_QUALITY_Vibrato,
-  NOTE_QUALITY_RepeatComplete,
 } note_quality_t;
 
 typedef enum {
@@ -25,13 +24,24 @@ typedef enum {
 } note_feature_t;
 
 typedef struct {
-  uint16_t duration; // In MS
-  uint16_t frequency; // In HZ
-  note_quality_t quality;
   note_feature_t feature; // ADD VOLUME
-  // NOTE ON QUIETNESS: Higher frequencies round up to 1 if the division enters 0, which can happen even at quietness 50. They are much more sensitive
-  uint8_t quietness; // 100 = very quiet, 0 = loudest. For pure silence, use frequency 0
-  uint8_t spacing_percent; // = purely legato, 100 = totally silent.. Don't know why you'd do that though. Rest added to end of note
+  union  {
+    // Regular note
+    struct {
+      uint16_t duration; // In MS
+      uint16_t frequency; // In HZ
+      note_quality_t quality;
+      // NOTE ON QUIETNESS: Higher frequencies round up to 1 if the division enters 0, which can happen even at quietness 50. They are much more sensitive
+      uint8_t quietness; // 100 = very quiet, 0 = loudest. For pure silence, use frequency 0
+      uint8_t spacing_percent; // = purely legato, 100 = totally silent.. Don't know why you'd do that though. Rest added to end of note
+    };
+
+    // Repeater
+
+    struct {
+      uint8_t repeat_count;
+    };
+  };
 } note_t;
 
 

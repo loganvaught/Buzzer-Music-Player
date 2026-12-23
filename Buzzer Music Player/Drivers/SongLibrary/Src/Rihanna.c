@@ -10,26 +10,27 @@
 
 const note_t rihanna_song[] = {
     // ADD YOUR NOTES HERE
-    // {.duration, .frequency, .quality, .feature}. Leaving out instantiates to normal on quality and feature
-    {.duration = 100}, // Initial pause to avoid start up lag for some reason
-
-    // Shine bright like a diamond
-    {.duration = 250, .frequency = 1046, .quietness = 100, .spacing_percent = 20},
-    {.duration = 250, .frequency = 1567, .feature = NOTE_FEATURE_GlissIn, .quietness = 100, .spacing_percent = 50},
-    {.duration = 150, .frequency = 1046, .quietness = 100, .spacing_percent = 20},
-    {.duration = 150, .frequency = 1046, .quietness = 100, .spacing_percent = 20},
-    {.duration = 250, .frequency = 1567, .feature = NOTE_FEATURE_GlissIn, .quietness = 100, .spacing_percent = 20},
-    {.duration = 250, .frequency = 1567, .quietness = 100, .spacing_percent = 20},
-
-    {.duration = 3000},
-
-    // Shine bright like a diamond
-    {.duration = 250, .frequency = 1046, .quietness = 100, .spacing_percent = 20},
-    {.duration = 250, .frequency = 1567, .feature = NOTE_FEATURE_GlissIn, .quietness = 100, .spacing_percent = 50},
-    {.duration = 150, .frequency = 1046, .quietness = 100, .spacing_percent = 20},
-    {.duration = 150, .frequency = 1046, .quietness = 100, .spacing_percent = 20},
-    {.duration = 250, .frequency = 1567, .feature = NOTE_FEATURE_GlissIn, .quietness = 100, .spacing_percent = 20},
-    {.duration = 250, .frequency = 1567, .quietness = 100, .spacing_percent = 20},
+    // Note: {.duration, .frequency, .quality, .feature, .quietness, .spacing_percent}. Leaving out instantiates to normal on quality and feature
+    // Repeat begin: {.quality = NOTE_FEATURE_RepeatBegin},
+    // Repeat: {.quality = NOTE_FEATURE_Repeat, .repeat_count = 1} // 1-repeat, to the note after the most recent repeat token, or to the start of the song if none was passed.
+    // Short rest to get the system to settle in
+    {.duration = 100},
+    {.frequency = 2000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.frequency = 3000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.frequency = 4000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.feature = NOTE_FEATURE_Repeat, .repeat_count = 1},
+    {.frequency = 4000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.frequency = 3000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.frequency = 2000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.feature = NOTE_FEATURE_Repeat, .repeat_count = 1},
+    {.frequency = 2000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.frequency = 2000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.frequency = 2000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.feature = NOTE_FEATURE_RepeatBegin},
+    {.frequency = 2000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.frequency = 3000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.frequency = 4000, .duration = 500, .spacing_percent = 20, .quietness = 100},
+    {.feature = NOTE_FEATURE_Repeat, .repeat_count = 2},
 };
 
 const uint16_t rihanna_song_length = sizeof(rihanna_song) / sizeof(rihanna_song[0]);

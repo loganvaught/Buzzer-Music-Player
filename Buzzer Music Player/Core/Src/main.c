@@ -34,8 +34,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define SONG_LENGTH 24
-#define SONG_RATE 0.90f
+#define SONG_RATE 1.0f
 #define MUTATION_DELAY_MS 15U // How long to wait in mutate task before applying any change in frequency
 #define GLISS_MUTATION_RATIO 0.15f // What amount of hz to glide to the note or from the note
 #define VIBRATO_MUTATION_RATIO 0.015f // What amount of hz to take away from note at max vibrato depth
@@ -532,12 +531,43 @@ void StartPlayTask(void *argument)
 {
   /* USER CODE BEGIN StartPlayTask */
   uint16_t note_i = 0;
+  uint16_t last_begin_repeat_index = 0;
+  uint8_t repeats_remaining = 0;
+  uint8_t repeat_active = 0;
   uint16_t song_length = rihanna_song_length;
   const note_t *song_notes = rihanna_song;
 
   /* Infinite loop */
 	while (note_i < song_length) {
 	  note_t note = song_notes[note_i];
+
+	  // Repeat handling
+	  if (note.feature == NOTE_FEATURE_RepeatBegin) {
+	    last_begin_repeat_index = note_i + 1;
+	    note_i += 1;
+	    continue;
+	  }
+	  else if (note.feature == NOTE_FEATURE_Repeat) {
+	    if (repeat_active == 0) {
+	      // First time hitting repeat
+	      repeat_active = 1;
+	      repeats_remaining = note.repeat_count;
+	    }
+
+	    // Check how many are left
+	    if (repeats_remaining > 0) {
+	      repeats_remaining -= 1;
+	      note_i = last_begin_repeat_index;
+	    }
+	    else { // Repeat is completed
+	      last_begin_repeat_index = note_i + 1;
+	      note_i += 1;
+	      repeat_active = 0;
+	    }
+
+	    continue;
+	  }
+
     note.duration = note.duration / SONG_RATE;
 
 	  uint16_t duration_of_rest = (uint32_t) note.duration * note.spacing_percent / 100U;
