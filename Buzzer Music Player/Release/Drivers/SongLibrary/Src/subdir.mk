@@ -5,12 +5,21 @@
 
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
+../Drivers/SongLibrary/Src/Bach.c \
+../Drivers/SongLibrary/Src/GunsNRoses.c \
+../Drivers/SongLibrary/Src/Minnich.c \
 ../Drivers/SongLibrary/Src/Rihanna.c 
 
 OBJS += \
+./Drivers/SongLibrary/Src/Bach.o \
+./Drivers/SongLibrary/Src/GunsNRoses.o \
+./Drivers/SongLibrary/Src/Minnich.o \
 ./Drivers/SongLibrary/Src/Rihanna.o 
 
 C_DEPS += \
+./Drivers/SongLibrary/Src/Bach.d \
+./Drivers/SongLibrary/Src/GunsNRoses.d \
+./Drivers/SongLibrary/Src/Minnich.d \
 ./Drivers/SongLibrary/Src/Rihanna.d 
 
 
@@ -21,7 +30,7 @@ Drivers/SongLibrary/Src/%.o Drivers/SongLibrary/Src/%.su Drivers/SongLibrary/Src
 clean: clean-Drivers-2f-SongLibrary-2f-Src
 
 clean-Drivers-2f-SongLibrary-2f-Src:
-	-$(RM) ./Drivers/SongLibrary/Src/Rihanna.cyclo ./Drivers/SongLibrary/Src/Rihanna.d ./Drivers/SongLibrary/Src/Rihanna.o ./Drivers/SongLibrary/Src/Rihanna.su
+	-$(RM) ./Drivers/SongLibrary/Src/Bach.cyclo ./Drivers/SongLibrary/Src/Bach.d ./Drivers/SongLibrary/Src/Bach.o ./Drivers/SongLibrary/Src/Bach.su ./Drivers/SongLibrary/Src/GunsNRoses.cyclo ./Drivers/SongLibrary/Src/GunsNRoses.d ./Drivers/SongLibrary/Src/GunsNRoses.o ./Drivers/SongLibrary/Src/GunsNRoses.su ./Drivers/SongLibrary/Src/Minnich.cyclo ./Drivers/SongLibrary/Src/Minnich.d ./Drivers/SongLibrary/Src/Minnich.o ./Drivers/SongLibrary/Src/Minnich.su ./Drivers/SongLibrary/Src/Rihanna.cyclo ./Drivers/SongLibrary/Src/Rihanna.d ./Drivers/SongLibrary/Src/Rihanna.o ./Drivers/SongLibrary/Src/Rihanna.su
 
 .PHONY: clean-Drivers-2f-SongLibrary-2f-Src
 
