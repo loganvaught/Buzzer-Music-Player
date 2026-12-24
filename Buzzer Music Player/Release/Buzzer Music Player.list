@@ -7,23 +7,23 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
   1 .text         00003d58  080001a0  080001a0  000011a0  2**4
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  2 .rodata       00000608  08003ef8  08003ef8  00004ef8  2**2
+  2 .rodata       00000408  08003ef8  08003ef8  00004ef8  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  3 .ARM.extab    00000000  08004500  08004500  00006060  2**0
+  3 .ARM.extab    00000000  08004300  08004300  00006060  2**0
                   CONTENTS, READONLY
-  4 .ARM          00000008  08004500  08004500  00005500  2**2
+  4 .ARM          00000008  08004300  08004300  00005300  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  5 .preinit_array 00000000  08004508  08004508  00006060  2**0
+  5 .preinit_array 00000000  08004308  08004308  00006060  2**0
                   CONTENTS, ALLOC, LOAD, DATA
-  6 .init_array   00000004  08004508  08004508  00005508  2**2
+  6 .init_array   00000004  08004308  08004308  00005308  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  7 .fini_array   00000004  0800450c  0800450c  0000550c  2**2
+  7 .fini_array   00000004  0800430c  0800430c  0000530c  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  8 .data         00000060  20000000  08004510  00006000  2**2
+  8 .data         00000060  20000000  08004310  00006000  2**2
                   CONTENTS, ALLOC, LOAD, DATA
-  9 .bss          00004d10  20000060  08004570  00006060  2**2
+  9 .bss          00004d10  20000060  08004370  00006060  2**2
                   ALLOC
- 10 ._user_heap_stack 00000600  20004d70  08004570  00006d70  2**0
+ 10 ._user_heap_stack 00000600  20004d70  08004370  00006d70  2**0
                   ALLOC
  11 .ARM.attributes 00000030  00000000  00000000  00006060  2**0
                   CONTENTS, READONLY
@@ -1294,7 +1294,7 @@ Disassembly of section .text:
  8000e30:	20020000 	.word	0x20020000
  8000e34:	20000000 	.word	0x20000000
  8000e38:	20000060 	.word	0x20000060
- 8000e3c:	08004510 	.word	0x08004510
+ 8000e3c:	08004310 	.word	0x08004310
  8000e40:	20000060 	.word	0x20000060
  8000e44:	20004d70 	.word	0x20004d70
 
@@ -6131,10 +6131,10 @@ Disassembly of section .text:
  8003dfe:	4798      	blx	r3
  8003e00:	3601      	adds	r6, #1
  8003e02:	e7f2      	b.n	8003dea <__libc_init_array+0x1e>
- 8003e04:	08004508 	.word	0x08004508
- 8003e08:	08004508 	.word	0x08004508
- 8003e0c:	08004508 	.word	0x08004508
- 8003e10:	0800450c 	.word	0x0800450c
+ 8003e04:	08004308 	.word	0x08004308
+ 8003e08:	08004308 	.word	0x08004308
+ 8003e0c:	08004308 	.word	0x08004308
+ 8003e10:	0800430c 	.word	0x0800430c
 
 08003e14 <__retarget_lock_acquire_recursive>:
  8003e14:	4770      	bx	lr

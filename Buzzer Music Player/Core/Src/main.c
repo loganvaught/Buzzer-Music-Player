@@ -537,8 +537,8 @@ void StartPlayTask(void *argument)
   uint16_t last_begin_repeat_index = 0;
   uint8_t repeats_remaining = 0;
   uint8_t repeat_active = 0;
-  uint16_t song_length = minnich_song_length;
-  const note_t *song_notes = minnich_song;
+  uint16_t song_length = bach_song_length;
+  const note_t *song_notes = bach_song;
 
   /* Infinite loop */
 	while (note_i < song_length) {

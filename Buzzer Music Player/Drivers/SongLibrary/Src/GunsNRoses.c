@@ -115,6 +115,118 @@ const note_t gunsnroses_song[] = {
     {.frequency = 1245, .duration = 200, .spacing_percent = 20, .quietness = 100,},
     {.frequency = 831, .duration = 200, .spacing_percent = 20, .quietness = 100,},
     {.frequency = 1109, .duration = 400, .spacing_percent = 20, .quietness = 100,},
+
+    // Lyrics
+    // Shes got a smile
+    {.frequency = 1661, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1661, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1661, .duration = 600, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+
+    // That it seems to me
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1661, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1318, .duration = 400, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1109, .duration = 600, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+
+    //Reminds me of childhood memories
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1109, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1109, .duration = 400, .spacing_percent = 20, .quietness = 100,},
+
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1397, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1245, .duration = 600, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+
+    // where everything was as fresh as the bright blue sky
+    {.frequency = 1110, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1398, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1110, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1398, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1110, .duration = 400, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1661, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1399, .duration = 1200, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+
+    {.duration = 2400},
+
+    //Now and then when i see her face it takes me away to that special place and if i stared too long id probably break down and cry
+
+    {.frequency = 1661, .duration = 200, .spacing_percent = 20, .quietness = 100, .feature = NOTE_FEATURE_GlissIn},
+    {.frequency = 1661, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1661, .duration = 600, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato, .feature = NOTE_FEATURE_GlissOut},
+
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1661, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1318, .duration = 600, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1662, .duration = 400, .spacing_percent = 20, .quietness = 100, .feature = NOTE_FEATURE_GlissIn, .quality = NOTE_QUALITY_Vibrato},
+
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1109, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1109, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    // Special place
+
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1662, .duration = 400, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    // and if i
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    // stare too long ..
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 600, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+
+    {.frequency = 1110, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1397, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1661, .duration = 400, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato, .feature = NOTE_FEATURE_GlissOut},
+    {.frequency = 1399, .duration = 1200, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+
+    {.duration = 2400},
+
+    // OH SWEET CHILD O MINE
+
+    {.frequency = 1661, .duration = 2000, .spacing_percent = 20, .quietness = 100, .feature = NOTE_FEATURE_GlissIn, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1661, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .feature = NOTE_FEATURE_GlissOut, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1397, .duration = 600, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.duration = 2400},
+
+    {.frequency = 1661, .duration = 600, .spacing_percent = 20, .quietness = 100, .feature = NOTE_FEATURE_GlissIn, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1397, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 600, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1661, .duration = 200, .spacing_percent = 20, .quietness = 100,},
+    {.frequency = 1480, .duration = 400, .spacing_percent = 20, .quietness = 100, .feature = NOTE_FEATURE_GlissOut, .quality = NOTE_QUALITY_Vibrato},
+    {.frequency = 1397, .duration = 600, .spacing_percent = 20, .quietness = 100, .quality = NOTE_QUALITY_Vibrato},
+
 };
 
 const uint16_t gunsnroses_song_length = sizeof(gunsnroses_song) / sizeof(gunsnroses_song[0]);
